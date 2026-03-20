@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recycling Hero - PrakritiPlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="recycling-hero.css" />
+</head>
+<body class="recycling-game-bg">
+
+  <!-- Floating animated clouds -->
+  <div class="cloud cloud1"></div>
+  <div class="cloud cloud2"></div>
+  <div class="cloud cloud3"></div>
+
+  <!-- Mascot -->
+  <div class="mascot-jump"><img src="mascot.jpg" alt="Turtle Mascot" /></div>
+
+  <div class="game-container">
+    <h1>Recycling Hero</h1>
+    <div id="scoreboard">Score: <span id="score">0</span></div>
+    <div id="streakbar" class="streakbar"></div>
+    <div id="items-area" class="items-area"></div>
+    <div id="bins-area" class="bins-area">
+      <div class="bin" data-bin="plastic">Plastic ♻️</div>
+      <div class="bin" data-bin="paper">Paper 📄</div>
+      <div class="bin" data-bin="metal">Metal 🔩</div>
+      <div class="bin" data-bin="compost">Compost 🍂</div>
+    </div>
+    <div id="message" class="message"></div>
+    <div id="xp-container">
+ <span class="xp-label">XP Progress</span>
+ <div class="xp-bar-pixel">
+ <div class="xp-bar-fill" id="xp-bar-fill"></div>
+ </div>
+ <span id="xp-num" class="xp-num"></span>
+</div>
+<button id="return-games-btn" class="pixel-btn">← Back to Games</button>
+
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script src="recycling-hero.js"></script>
+</body>
+</html>

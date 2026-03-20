@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Guardian - Coral Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ocean-guardian.css">
+</head>
+<body class="ocean-bg">
+
+  <div class="game-container">
+    <h1>Ocean Guardian: Coral Builder</h1>
+    <div id="scoreboard">Score: <span id="score">0</span></div>
+    <div id="streakbar"></div>
+
+    <!-- Instructions Modal -->
+    <div id="instructions-modal" class="modal">
+      <div class="modal-content">
+        <h2>🌊 Welcome to Ocean Guardian!</h2>
+        <p class="modal-intro">Your mission:</p>
+        <ul class="modal-list">
+          <li>Drag and drop corals into the reef grid.</li>
+          <li>Try to make <b>4 of the same coral color</b> anywhere in the 4×4 grid.</li>
+          <li>Forming 4+ of a color earns you <b>XP points</b>!</li>
+          <li>Watch out for trash blocks 🗑️! You can clean up to 3 times using the cleaning tool.</li>
+        </ul>
+        <button id="start-game-btn" class="pixel-btn">🎮 Start Game</button>
+      </div>
+    </div>
+
+    <div class="reef-grid" id="reef-grid"></div>
+    <div class="falling-corals" id="falling-corals"></div>
+
+    <div id="clean-tool-container" style="text-align:center; margin-top:12px;">
+      <button id="clean-trash-btn" class="pixel-btn">🧹 Clean Trash</button>
+      <span id="clean-uses-badge" class="pixel-badge">Uses left: 3</span>
+    </div>
+
+    <div id="xp-container">
+      <span class="xp-label">XP Progress</span>
+      <div class="xp-bar-pixel">
+        <div class="xp-bar-fill" id="xp-bar-fill"></div>
+      </div>
+      <span id="xp-num" class="xp-num"></span>
+    </div>
+
+    <button id="return-games-btn" class="pixel-btn">← Back to Games</button>
+  </div>
+
+  <script src="ocean-guardian.js"></script>
+</body>
+</html>

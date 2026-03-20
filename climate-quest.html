@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Quest - PrakritiPlay</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="climate-quest.css">
+</head>
+<body class="climate-bg">
+
+<div class="game-container">
+  <h1>Climate Quest</h1>
+  <div id="scoreboard">Score: <span id="score">0</span></div>
+  <div id="streakbar"></div>
+  <canvas id="game-canvas"></canvas>
+  <div id="xp-container">
+    <span class="xp-label">XP Progress</span>
+    <div class="xp-bar-pixel">
+      <div class="xp-bar-fill" id="xp-bar-fill"></div>
+    </div>
+    <span id="xp-num"></span>
+  </div>
+  <button id="return-games-btn" class="pixel-btn">← Back to Games</button>
+</div>
+
+<script src="climate-quest.js"></script>
+</body>
+</html>

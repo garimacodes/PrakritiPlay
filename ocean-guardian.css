@@ -1,0 +1,222 @@
+body.ocean-bg {
+  font-family: 'Press Start 2P', Arial, sans-serif;
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 50% 20%, #005f7f 60%, #002f3f 100%);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Fish animation */
+.fish, .jellyfish, .seashell {
+  position: absolute;
+  pointer-events: none;
+  font-size: 2rem;
+  filter: drop-shadow(0 0 4px #00ffff);
+}
+
+/* Jellyfish */
+.jellyfish {
+  animation: floatJelly 6s ease-in-out infinite alternate;
+  font-size: 2.2rem;
+  color: #ff77ff;
+  opacity: 0.8;
+}
+@keyframes floatJelly {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50% { transform: translateY(-20px) translateX(10px) rotate(5deg); }
+  100% { transform: translateY(-40px) translateX(-10px) rotate(-5deg); }
+}
+
+/* Small fish swim */
+.fish {
+  font-size: 1.8rem;
+  animation: swim linear infinite;
+}
+@keyframes swim {
+  0% { transform: translateX(-50px) translateY(0) rotateY(0deg); }
+  100% { transform: translateX(110vw) translateY(0) rotateY(0deg); }
+}
+
+/* Seashells gently floating */
+.seashell {
+  font-size: 1.6rem;
+  animation: floatShell 10s ease-in-out infinite alternate;
+  color: #ffdd77;
+  opacity: 0.9;
+}
+@keyframes floatShell {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50% { transform: translateY(-15px) translateX(5px) rotate(10deg); }
+  100% { transform: translateY(-30px) translateX(-5px) rotate(-10deg); }
+}
+
+/* Bubble animation */
+.bubble {
+  position: absolute;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  animation: rise linear infinite;
+  pointer-events: none;
+  filter: blur(1px);
+}
+@keyframes rise { 
+  0% { transform: translateY(0) scale(0.5); opacity: 0.7; } 
+  50% { opacity: 1; } 
+  100% { transform: translateY(-100vh) scale(1); opacity: 0; } 
+}
+
+/* Game container */
+.game-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 25px;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 20px #00ffff55 inset;
+}
+
+h1 { 
+  color:#00ffff; 
+  text-shadow:0 0 6px #00ffff, 0 0 10px #ffdd00; 
+  font-size:1.8rem; 
+  margin-bottom:10px; 
+}
+
+#scoreboard { font-size: 1.2rem; margin-bottom:5px; }
+#streakbar { color:#ffdd00; font-size:1rem; margin-bottom:10px; text-shadow:0 0 6px #00ffff; }
+
+.reef-grid {
+  display:grid;
+  grid-template-columns: repeat(6, 100px);
+  grid-template-rows: repeat(4, 80px);
+  gap:5px;
+  justify-content:center;
+  margin-bottom:20px;
+  border:3px solid #00ffff;
+  border-radius:12px;
+  background: rgba(0,50,80,0.4);
+  padding:5px;
+}
+
+/* Coral pieces */
+.coral {
+  width: 90px; height: 70px;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  cursor:pointer;
+  box-shadow: 0 0 8px #00ffff, 0 0 12px #ffdd00;
+  user-select:none;
+}
+
+/* Falling corals container */
+.falling-corals {
+  position: relative;
+  height: 120px;
+  margin-bottom: 20px;
+}
+
+/* XP bar */
+#xp-container { margin:15px auto 20px auto; text-align:center; }
+.xp-label { font-size:0.95rem; color:#ffdd00; margin-bottom:5px; display:block; text-shadow:0 0 4px #00ffff; }
+.xp-bar-pixel { background:#111; border:3px solid #00ffff; width:300px; height:32px; border-radius:14px; margin-bottom:8px; overflow:hidden; box-shadow:0 0 10px #00ffffaa inset; }
+.xp-bar-fill { background: repeating-linear-gradient(-45deg,#00ffff,#00ffff 10px,#00ffffaa 10px,#00ffffaa 20px); width:0%; height:100%; transition:width 0.5s steps(8,end); box-shadow:0 0 15px #00ffff,0 0 20px #ffdd00; }
+.xp-num { color:#ffdd00; font-size:1rem; text-shadow:0 0 6px #00ffff; }
+
+/* Buttons */
+.pixel-btn { margin-top:10px; font-family: 'Press Start 2P', cursive; background:#003366; color:#00ffff; border:3px solid #00ffff; padding:12px 30px; border-radius:10px; cursor:pointer; transition:0.2s; box-shadow:0 0 12px #00ffffaa,0 4px 12px #ffdd0055 inset; }
+.pixel-btn:hover { transform:scale(1.05); background:#00ffff; color:#003366; }
+
+/* Clean Trash Button */
+#clean-trash-btn {
+  margin: 12px auto;
+  display: block;
+  font-family: 'Press Start 2P', cursive;
+  background: #1f2757;
+  color: #39ffd1;
+  border: 3px solid #35ffbe;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  box-shadow: 0 3px 10px #68ffe365;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: background 0.23s, color 0.21s, transform 0.22s;
+}
+#clean-trash-btn:hover { background: #24e9c6; color: #1a1d47; transform: scale(1.07); }
+#clean-trash-btn:disabled { cursor: not-allowed; background: #555; color: #ccc; box-shadow: none; transform: none; }
+
+/* Modal Centering */
+.modal {
+  position: fixed;
+  top:0; left:0;
+  width: 100vw; height: 100vh;
+  background: rgba(0,0,0,0.7);
+  display: flex; justify-content:center; align-items:center;
+  z-index:999;
+  padding:10px;
+}
+.modal-content {
+  background: linear-gradient(135deg, #1a1a2e, #0b3c5d);
+  color: #fff;
+  padding: 28px 36px;
+  border-radius: 20px;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 0 32px #00faffaa;
+  font-family: 'Press Start 2P', cursive;
+}
+.modal-content h2 { color: #00faff; margin-bottom: 18px; font-size: 1.4rem; text-shadow: 0 0 10px #00ffff88; }
+.modal-intro, .modal-list, .modal-list li {
+  font-family: 'Montserrat', Arial, sans-serif !important;
+  color: #ade8f4;
+  font-size: 1.02rem;
+  margin:0 0 10px 0;
+  text-align:left;
+  padding-left:0;
+}
+.modal-list { margin-bottom:22px; padding-left:16px; }
+.modal-list li { margin-bottom:8px; letter-spacing:0.01em; line-height:1.55; }
+
+#start-game-btn {
+  font-family: 'Press Start 2P', cursive;
+  background: #00faff;
+  color: #1a1a2e;
+  border: 3px solid #00fff7;
+  border-radius: 10px;
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #00fff78a;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+#start-game-btn:hover { transform: scale(1.05); background: #24e9c6; color: #1a1a2e; }
+.pixel-badge {
+  display: inline-block;
+  background: #00faff;
+  color: #1a1a2e;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border: 2px solid #00fff7;
+  border-radius: 8px;
+  margin-left: 10px;
+  box-shadow: 0 2px 8px #00fff780;
+  vertical-align: middle;
+}
+
+/* Additional glowy effects for fun */
+.coral, .reef-cell {
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.coral:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 14px #00ffff, 0 0 18px #ffdd00, 0 0 20px #ff77ff;
+}

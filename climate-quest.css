@@ -1,0 +1,100 @@
+body.climate-bg {
+  font-family: 'Press Start 2P', Arial, sans-serif;
+  margin: 0; padding: 0;
+  background: radial-gradient(circle at 20% 20%, #0a0f2c, #1b1f3f 80%);
+  overflow: hidden;
+  position: relative;
+}
+
+.game-container {
+  max-width: 860px;
+  margin: 30px auto;
+  background: rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 30px;
+  text-align: center;
+  color: #fff;
+  backdrop-filter: blur(6px);
+  position: relative;
+  box-shadow: 0 0 20px #ff00ff55, 0 0 40px #00ffff55 inset;
+}
+
+h1 {
+  color: #ffdd00;
+  text-shadow: 0 0 8px #ff00ff, 0 0 14px #00ffff;
+}
+
+#game-canvas {
+  display: block;
+  margin: 20px auto 20px auto;
+  border: 3px solid #ff00ff;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 50%, #1a1d3c, #0b0f25);
+  box-shadow: 0 0 20px #ff00ff66 inset, 0 0 20px #00ffff66;
+}
+
+#xp-container { 
+  margin: 15px auto 20px auto; 
+  text-align: center; 
+}
+.xp-label { 
+  font-size: 0.95rem; 
+  color: #ffdd00; 
+  margin-bottom: 5px; 
+  display: block; 
+  text-shadow: 0 0 4px #00ffff; 
+}
+.xp-bar-pixel { 
+  background: #111; 
+  border: 3px solid #ff00ff; 
+  width: 300px; height: 32px; 
+  border-radius: 14px; 
+  margin-bottom: 8px; 
+  overflow: hidden; 
+  box-shadow: 0 0 10px #ff00ffaa inset; 
+  display: inline-block;
+}
+.xp-bar-fill { 
+  background: repeating-linear-gradient(-45deg, #ff00ff, #ff00ff 10px, #ff66ff 10px, #ff66ff 20px); 
+  width: 0%; height: 100%; 
+  transition: width 0.5s steps(8,end); 
+  box-shadow: 0 0 15px #ff00ff, 0 0 20px #00ffff; 
+}
+.xp-num { 
+  color: #ffdd00; 
+  font-size: 1rem; 
+  text-shadow: 0 0 6px #00ffff; 
+}
+
+#streakbar { color: #00ffea; margin: 6px 0; font-size: 1rem; text-shadow: 0 0 8px #ff00ff; }
+
+.pixel-btn { 
+  margin-top: 10px; 
+  font-family: 'Press Start 2P', cursive; 
+  background: #330066; color: #ff00ff; 
+  border: 3px solid #ff99ff; 
+  padding: 12px 30px; 
+  border-radius: 10px; 
+  cursor: pointer; 
+  transition: 0.2s; 
+  box-shadow: 0 0 12px #ff66ffaa, 0 4px 12px #00ffff55 inset; 
+}
+.pixel-btn:hover { 
+  transform: scale(1.05); 
+  background: #ff00ff; 
+  color: #330066; 
+}
+
+.particle { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #00ffff; opacity: 0.7; box-shadow: 0 0 6px #ff00ff, 0 0 10px #00ffff; pointer-events: none; animation: floatUp linear infinite; }
+@keyframes floatUp { 0% { transform: translateY(0) translateX(0); opacity: 0.7;} 50% { transform: translateY(-40px) translateX(15px); opacity: 1;} 100% { transform: translateY(-80px) translateX(-10px); opacity: 0;} }
+
+.cloud {
+  position: absolute;
+  width: 120px; height: 45px; border-radius: 50%;
+  background: #ffffff22;
+  filter: blur(2px);
+  animation: cloudMove linear infinite;
+}
+@keyframes cloudMove { 0% { transform: translateX(-150px); } 100% { transform: translateX(100vw); } }
+
+.powerup { font-size: 30px; position: absolute; text-shadow: 0 0 10px #ffff00, 0 0 20px #00ffff; }

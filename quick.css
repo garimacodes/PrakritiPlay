@@ -1,0 +1,86 @@
+/* Quick Play Section */
+.quick-play {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-top: 2px solid #00ff99;
+  border-bottom: 2px solid #00ff99;
+}
+
+.quick-play h2 {
+  font-size: 2rem;
+  color: #00ffe7;
+  text-shadow: 2px 2px #000;
+  margin-bottom: 2rem;
+  font-family: 'Press Start 2P', cursive; /* retro pixel font */
+}
+
+.quick-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  width: 240px;
+  padding: 1.5rem;
+  border: 4px solid #222;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  box-shadow: 0 0 15px rgba(0,255,150,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.card .icon {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  color: #00ffe7;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-bottom: 0.8rem;
+}
+
+.card .points {
+  font-size: 0.9rem;
+  color: #fffa65;
+  text-shadow: 1px 1px #000;
+}
+
+/* Different theme colors per card */
+.card.recycling {
+  border-color: #4caf50;
+  background: linear-gradient(135deg, #1b5e20, #2e7d32);
+}
+
+.card.climate {
+  border-color: #2196f3;
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+}
+
+.card.ocean {
+  border-color: #00bcd4;
+  background: linear-gradient(135deg, #006064, #0097a7);
+}
+
+/* Hover effects */
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 0 25px rgba(0,255,200,0.7);
+}
+/* Apply leaf cursor globally */
+body, a, button {
+  cursor: url('C:\Users\Asus\OneDrive\Documents\tryyy\cursor.png'), auto; /* fallback to default cursor */
+}

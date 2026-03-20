@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Energy Saver - Power Patrol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="energy-saver.css">
+</head>
+<body class="energy-bg">
+
+  <div class="game-container">
+    <h1>⚡ Power Patrol</h1>
+    <div id="scoreboard">XP: <span id="score">0</span></div>
+    <div id="energy-level">Energy Usage: <span id="energy-usage">0%</span></div>
+    <div id="appliance-container">
+      <!-- Appliances will be generated dynamically -->
+    </div>
+
+    <!-- Tooltip for appliance facts -->
+    <div id="tooltip" class="tooltip"></div>
+
+    <!-- Level complete modal -->
+    <div id="level-modal" class="modal">
+      <div class="modal-content">
+        <h2>Level Complete!</h2>
+        <p id="level-fact"></p>
+        <button id="next-level-btn" class="pixel-btn">Next Level</button>
+      </div>
+    </div>
+
+    <!-- Quiz modal -->
+    <div id="quiz-modal" class="modal">
+      <div class="modal-content">
+        <h2>Quiz Time! 🎓</h2>
+        <p id="quiz-question"></p>
+        <div id="quiz-options"></div>
+      </div>
+    </div>
+
+    <!-- Game over / summary -->
+    <div id="summary-modal" class="modal">
+      <div class="modal-content">
+        <h2>🏆 Game Summary</h2>
+        <p id="summary-text"></p>
+        <button id="restart-btn" class="pixel-btn">Restart Game</button>
+      </div>
+    </div>
+
+    <button id="return-games-btn" class="pixel-btn">← Back to Games</button>
+  </div>
+
+  <script src="energy-saver.js"></script>
+</body>
+</html>
+>

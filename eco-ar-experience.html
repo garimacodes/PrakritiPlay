@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Eco AR Experience - Environmental Education Platform</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.7/aframe/build/aframe-ar.js"></script>
+  <link rel="stylesheet" href="ar-styles.css" />
+</head>
+
+<body style="margin: 0px; overflow: hidden;">
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <h2>🌱 Eco AR Experience</h2>
+      <div class="loading-spinner"></div>
+      <p>Loading Environmental Education Platform...</p>
+      <p>Make sure to allow camera access!</p>
+    </div>
+  </div>
+
+  <!-- Game UI Overlay -->
+  <div id="game-ui" style="display: none;">
+    <!-- Score Panel -->
+    <div id="score-panel">
+      <div class="score-item"><span class="icon">🌳</span> <span>Trees: <span id="trees-planted">0</span></span></div>
+      <div class="score-item"><span class="icon">♻</span> <span>Recycled: <span id="items-recycled">0</span></span></div>
+      <div class="score-item"><span class="icon">🧹</span> <span>Cleaned: <span id="pollution-cleaned">0</span></span></div>
+      <div class="score-item"><span class="icon">⭐</span> <span>Score: <span id="total-score">0</span></span></div>
+    </div>
+
+    <!-- Activity Panel -->
+    <div id="activity-panel">
+      <h3 id="current-activity">Point camera at AR markers to start!</h3>
+      <p id="activity-instruction">Look for printed AR markers or display them on another screen</p>
+      <div id="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <!-- Information Panel -->
+    <div id="info-panel" style="display: none;">
+      <div id="info-content">
+        <h4 id="info-title"></h4>
+        <p id="info-description"></p>
+        <button id="close-info">Close</button>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="reset-game">🔄 Reset</button>
+      <button id="help-btn">❓ Help</button>
+      <button id="fullscreen-btn">🔍 Fullscreen</button>
+    </div>
+  </div>
+
+<a-scene
+  embedded
+  arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;"
+  vr-mode-ui="enabled: false"
+  gesture-detector
+  id="ar-scene"
+  background="transparent"
+>
+  <!-- Tree Planting Marker (Hiro) -->
+  <a-marker preset="hiro" id="tree-marker">
+    <a-entity id="tree-container" position="0 0 0">
+      <a-sphere id="seed" position="0 0.1 0" radius="0.05" color="#8B4513" visible="true"
+        animation__bounce="property: position; to: 0 0.2 0; dur: 1000; dir: alternate; loop: true" class="interactive"></a-sphere>
+      <a-entity id="sapling" visible="false" class="interactive">
+        <a-cylinder position="0 0.2 0" radius="0.02" height="0.4" color="#654321"></a-cylinder>
+        <a-sphere position="0 0.45 0" radius="0.08" color="#228B22"></a-sphere>
+      </a-entity>
+      <a-entity id="young-tree" visible="false" class="interactive">
+        <a-cylinder position="0 0.4 0" radius="0.05" height="0.8" color="#654321"></a-cylinder>
+        <a-sphere position="0 0.85 0" radius="0.15" color="#228B22"></a-sphere>
+        <a-sphere position="-0.1 0.75 0" radius="0.1" color="#32CD32"></a-sphere>
+        <a-sphere position="0.1 0.9 0" radius="0.12" color="#32CD32"></a-sphere>
+      </a-entity>
+      <a-entity id="mature-tree" visible="false" class="interactive">
+        <a-cylinder position="0 0.6 0" radius="0.08" height="1.2" color="#654321"></a-cylinder>
+        <a-sphere position="0 1.3 0" radius="0.25" color="#228B22"></a-sphere>
+        <a-sphere position="-0.2 1.1 0" radius="0.2" color="#32CD32"></a-sphere>
+        <a-sphere position="0.2 1.4 0" radius="0.22" color="#32CD32"></a-sphere>
+        <a-sphere position="0 1.0 0" radius="0.18" color="#90EE90"></a-sphere>
+      </a-entity>
+      <a-cylinder id="plant-button" position="0 0 0.3" radius="0.1" height="0.05" color="#4CAF50" visible="true"
+        animation__hover="property: scale; to: 1.1 1.1 1.1; startEvents: mouseenter; endEvents: mouseleave"
+        class="interactive">
+        <a-text value="PLANT" position="0 0.03 0" align="center" color="white" scale="0.5 0.5 0.5"></a-text>
+      </a-cylinder>
+    </a-entity>
+  </a-marker>
+
+  <!-- Pollution Cleanup Marker (Kanji) -->
+  <a-marker preset="kanji" id="pollution-marker">
+    <a-entity id="pollution-container" position="0 0 0">
+      <a-entity id="pollution-items">
+        <a-box id="trash1" position="-0.2 0.1 0" width="0.1" height="0.1" depth="0.1" color="#8B4513" class="trash-item interactive"
+          animation__float="property: rotation; to: 0 360 0; dur: 3000; loop: true"></a-box>
+        <a-cylinder id="trash2" position="0.2 0.05 0.2" radius="0.05" height="0.15" color="#666666" class="trash-item interactive"></a-cylinder>
+        <a-sphere id="trash3" position="0 0.08 -0.2" radius="0.06" color="#FF4444" class="trash-item interactive"></a-sphere>
+        <a-box id="trash4" position="0.3 0.12 0" width="0.08" height="0.08" depth="0.12" color="#333333" class="trash-item interactive"></a-box>
+      </a-entity>
+      <a-entity id="clean-environment" visible="false">
+        <a-plane position="0 0 0" rotation="-90 0 0" width="1" height="1" color="#90EE90"></a-plane>
+        <a-text value="Clean Environment!" position="0 0.3 0" align="center" color="#228B22"></a-text>
+        <a-entity id="flowers">
+          <a-cylinder position="-0.3 0.02 -0.3" radius="0.02" height="0.04" color="#228B22"></a-cylinder>
+          <a-sphere position="-0.3 0.05 -0.3" radius="0.03" color="#FF69B4"></a-sphere>
+          <a-cylinder position="0.3 0.02 0.3" radius="0.02" height="0.04" color="#228B22"></a-cylinder>
+          <a-sphere position="0.3 0.05 0.3" radius="0.03" color="#FFD700"></a-sphere>
+        </a-entity>
+      </a-entity>
+      <a-text id="cleanup-progress" position="0 0.5 0" align="center" value="Click on trash to clean up!" color="#FF0000" scale="0.5 0.5 0.5"></a-text>
+    </a-entity>
+  </a-marker>
+
+  <!-- Renewable Energy Marker (Pattern Marker) -->
+  <a-marker type="pattern"
+    url="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+    id="energy-marker">
+    <a-entity id="energy-container" position="0 0 0" class="interactive">
+      <a-entity id="solar-panel" position="-0.3 0 0" class="interactive">
+        <a-box width="0.4" height="0.02" depth="0.3" color="#1a1a2e" animation__rotate="property: rotation; to: 0 45 15; dur: 2000; dir: alternate; loop: true"></a-box>
+        <a-box width="0.35" height="0.03" depth="0.25" color="#0f3460" position="0 0.025 0"></a-box>
+        <a-text value="Solar Panel" position="0 -0.2 0" align="center" color="#0f3460" scale="0.3 0.3 0.3"></a-text>
+      </a-entity>
+      <a-entity id="wind-turbine" position="0.3 0 0" class="interactive">
+        <a-cylinder position="0 0.4 0" radius="0.02" height="0.8" color="#cccccc"></a-cylinder>
+        <a-entity position="0 0.8 0" animation__spin="property: rotation; to: 0 0 360; dur: 2000; loop: true">
+          <a-box position="0 0.15 0" width="0.02" height="0.3" depth="0.01" color="#ffffff"></a-box>
+          <a-box position="-0.13 -0.075 0" rotation="0 0 120" width="0.02" height="0.3" depth="0.01" color="#ffffff"></a-box>
+          <a-box position="0.13 -0.075 0" rotation="0 0 240" width="0.02" height="0.3" depth="0.01" color="#ffffff"></a-box>
+        </a-entity>
+        <a-text value="Wind Turbine" position="0 -0.1 0" align="center" color="#666666" scale="0.3 0.3 0.3"></a-text>
+      </a-entity>
+      <a-cylinder id="energy-info-btn" position="0 0 0.3" radius="0.08" height="0.04" color="#FF9800" class="interactive">
+        <a-text value="INFO" position="0 0.025 0" align="center" color="white" scale="0.4 0.4 0.4"></a-text>
+      </a-cylinder>
+    </a-entity>
+  </a-marker>
+
+  <!-- Wildlife Conservation Marker (Barcode) -->
+  <a-marker type="barcode" value="5" id="wildlife-marker">
+    <a-entity id="wildlife-container" position="0 0 0" class="interactive">
+      <a-entity id="tiger" position="-0.2 0 0" class="interactive">
+        <a-sphere position="0 0.15 0" radius="0.08" color="#FF8C00"></a-sphere>
+        <a-cylinder position="0 0.05 0" radius="0.06" height="0.1" color="#FF8C00"></a-cylinder>
+        <a-sphere position="-0.05 0.18 0.05" radius="0.02" color="#000000"></a-sphere>
+        <a-sphere position="0.05 0.18 0.05" radius="0.02" color="#000000"></a-sphere>
+        <a-text value="Tiger" position="0 -0.1 0" align="center" color="#FF8C00" scale="0.2 0.2 0.2"></a-text>
+      </a-entity>
+      <a-entity id="elephant" position="0.2 0 0" class="interactive">
+        <a-sphere position="0 0.2 0" radius="0.1" color="#808080"></a-sphere>
+        <a-cylinder position="0 0.08 0" radius="0.08" height="0.16" color="#808080"></a-cylinder>
+        <a-cylinder position="0 0.15 0.08" radius="0.02" height="0.1" color="#808080"></a-cylinder>
+        <a-text value="Elephant" position="0 -0.05 0" align="center" color="#666666" scale="0.2 0.2 0.2"></a-text>
+      </a-entity>
+      <a-text id="conservation-info" position="0 0.4 0" align="center" value="Protect Wildlife!" color="#228B22" scale="0.4 0.4 0.4"></a-text>
+      <a-cylinder id="wildlife-interact" position="0 0 0.25" radius="0.1" height="0.03" color="#4CAF50" class="interactive">
+        <a-text value="LEARN" position="0 0.02 0" align="center" color="white" scale="0.4 0.4 0.4"></a-text>
+      </a-cylinder>
+    </a-entity>
+  </a-marker>
+
+  <!-- Recycling Education Marker (Barcode) -->
+  <a-marker type="barcode" value="7" id="recycling-marker">
+    <a-entity id="recycling-container" position="0 0 0">
+      <a-entity id="recycling-bins">
+        <a-cylinder position="-0.2 0.1 0" radius="0.06" height="0.2" color="#4CAF50" class="recycle-bin interactive" data-type="organic">
+          <a-text value="Organic" position="0 -0.15 0" align="center" color="white" scale="0.3 0.3 0.3"></a-text>
+        </a-cylinder>
+        <a-cylinder position="0 0.1 0" radius="0.06" height="0.2" color="#2196F3" class="recycle-bin interactive" data-type="plastic">
+          <a-text value="Plastic" position="0 -0.15 0" align="center" color="white" scale="0.3 0.3 0.3"></a-text>
+        </a-cylinder>
+        <a-cylinder position="0.2 0.1 0" radius="0.06" height="0.2" color="#FF9800" class="recycle-bin interactive" data-type="paper">
+          <a-text value="Paper" position="0 -0.15 0" align="center" color="white" scale="0.3 0.3 0.3"></a-text>
+        </a-cylinder>
+      </a-entity>
+      <a-entity id="recyclable-items">
+        <a-box id="plastic-bottle" position="-0.1 0.05 0.3" width="0.04" height="0.1" depth="0.04" color="#87CEEB" class="recyclable-item interactive" data-type="plastic"></a-box>
+        <a-box id="paper-box" position="0.1 0.03 0.3" width="0.06" height="0.06" depth="0.04" color="#DEB887" class="recyclable-item interactive" data-type="paper"></a-box>
+        <a-sphere id="apple-core" radius="0.03" position="0 0.03 0.35" color="#FF0000" class="recyclable-item interactive" data-type="organic"></a-sphere>
+      </a-entity>
+      <a-text id="recycle-instruction" position="0 0.4 0" align="center" value="Drag items to correct bins!" color="#666666" scale="0.4 0.4 0.4"></a-text>
+    </a-entity>
+  </a-marker>
+
+  <!-- AR Camera -->
+  <a-entity camera look-controls-enabled="false" raycaster="objects: .interactive" cursor="fuse: false; rayOrigin: mouse"></a-entity>
+</a-scene>
+
+
+
+
+
+
+
+
+  <!-- Scripts -->
+  <script src="ar-game-logic.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      initializeARExperience();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+/* Eco AR Experience Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #000;
+    overflow: hidden;
+}
+
+/* Loading Screen */
+#loading-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #2E8B57, #228B22, #32CD32);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    color: white;
+}
+
+.loading-content {
+    text-align: center;
+    animation: fadeInUp 1s ease-out;
+}
+
+.loading-content h2 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(255,255,255,0.3);
+    border-top: 4px solid white;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+.loading-content p {
+    font-size: 1.2em;
+    margin: 10px 0;
+    opacity: 0.9;
+}
+
+/* Game UI */
+#game-ui {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 999;
+    pointer-events: none;
+}
+
+#game-ui > * {
+    pointer-events: auto;
+}
+
+/* Score Panel */
+#score-panel {
+    position: absolute;
+    top: 20px; left: 20px;
+    background: rgba(0,0,0,0.8);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(34,139,34,0.5);
+    min-width: 250px;
+}
+
+.score-item {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.score-item .icon {
+    font-size: 20px;
+    margin-right: 10px;
+    width: 25px;
+}
+
+#total-score {
+    color: #FFD700;
+    font-size: 16px;
+}
+
+/* Activity Panel */
+#activity-panel {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(0,0,0,0.8);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(34,139,34,0.5);
+    max-width: 300px;
+    color: white;
+}
+
+#current-activity {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #32CD32;
+}
+
+#activity-instruction {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+#progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #32CD32, #228B22);
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 4px;
+}
+
+/* Information Panel */
+#info-panel {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.95);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 500px;
+    max-height: 400px;
+    overflow-y: auto;
+    backdrop-filter: blur(15px);
+    border: 3px solid #32CD32;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    color: white;
+}
+
+#info-content {
+    text-align: center;
+}
+
+#info-title {
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #32CD32;
+}
+
+#info-description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+#close-info {
+    background: #32CD32;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#close-info:hover {
+    background: #228B22;
+    transform: scale(1.05);
+}
+
+/* Controls */
+#controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
+}
+
+#controls button {
+    background: rgba(0,0,0,0.8);
+    color: white;
+    border: 2px solid #32CD32;
+    border-radius: 50px;
+    padding: 15px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-width: 60px;
+}
+
+#controls button:hover {
+    background: #32CD32;
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(50,205,50,0.4);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    #score-panel {
+        top: 10px;
+        left: 10px;
+        padding: 10px;
+        min-width: 200px;
+    }
+
+    #activity-panel {
+        top: 10px;
+        right: 10px;
+        padding: 15px;
+        max-width: 250px;
+    }
+
+    #current-activity {
+        font-size: 16px;
+    }
+
+    #activity-instruction {
+        font-size: 12px;
+    }
+
+    #info-panel {
+        margin: 20px;
+        max-width: calc(100% - 40px);
+        padding: 20px;
+    }
+
+    #controls {
+        bottom: 10px;
+        gap: 10px;
+    }
+
+    #controls button {
+        padding: 12px 15px;
+        font-size: 12px;
+        min-width: 50px;
+    }
+}
+
+/* Animations */
+@keyframes spin {
+    0% { 
+        transform: rotate(0deg); 
+    }
+    100% { 
+        transform: rotate(360deg); 
+    }
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Interactive Elements */
+.interactive {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.interactive:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+/* Success Effects */
+.success-flash {
+    animation: successFlash 0.5s ease;
+}
+
+@keyframes successFlash {
+    0%, 100% { background: transparent; }
+    50% { background: rgba(50, 205, 50, 0.3); }
+}
+
+/* Error Effects */
+.error-shake {
+    animation: errorShake 0.5s ease;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Particle Effects */
+.particle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #32CD32;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle-float 2s ease-out forwards;
+}
+
+@keyframes particle-float {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-100px) scale(0);
+    }
+}
+
+/* Help Tooltips (if used) */
+.tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1001;
+}
+
+.tooltip:hover::after {
+    opacity: 1;
+}
+
+/* Achievement Notifications */
+.achievement {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: linear-gradient(45deg, #FFD700, #FFA500);
+    color: #000;
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-weight: bold;
+    border: 2px solid #FFD700;
+    animation: slideInRight 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+    z-index: 1002;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Custom Scrollbar */
+#info-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+#info-panel::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+}
+
+#info-panel::-webkit-scrollbar-thumb {
+    background: #32CD32;
+    border-radius: 4px;
+}
+
+#info-panel::-webkit-scrollbar-thumb:hover {
+    background: #228B22;
+}
+
+/* Focus States for Accessibility */
+button:focus,
+.interactive:focus {
+    outline: 2px solid #32CD32;
+    outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    #score-panel,
+    #activity-panel,
+    #info-panel {
+        background: rgba(0,0,0,0.95);
+        border-color: #fff;
+    }
+    
+    .score-item,
+    #current-activity,
+    #info-description {
+        color: #fff;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation: none;
+    }
+    
+    .interactive {
+        transition: none;
+    }
+    
+    .particle {
+        animation: none;
+    }
+}

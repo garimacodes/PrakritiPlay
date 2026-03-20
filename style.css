@@ -1,0 +1,530 @@
+
+/* General */
+body {
+  margin: 0;
+  font-family: "Press Start 2P", cursive, sans-serif;
+  background: #111;
+  color: #eee;
+  text-align: center;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: transparent;  /* no black strip */
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 2;
+}
+
+header .logo {
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: "Baloo 2", cursive;
+  color: #2ecc71; /* eco green */
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+/* Leaf before logo text */
+header .logo::before {
+  content: "🌱";
+  font-size: 1.8rem;
+  margin-right: 5px;
+}
+
+/* Animated drifting leaf */
+header .logo::after {
+  content: "🍃";
+  position: absolute;
+  left: -20px;
+  top: -10px;
+  font-size: 1.2rem;
+  animation: leafDrift 5s linear infinite;
+}
+
+/* Keep retro Press Start 2P for rest */
+body, h1, h2, h3, p, .pixel-btn {
+  font-family: "Press Start 2P", cursive;
+}
+
+/* Leaf drifting animation */
+@keyframes leafDrift {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  30% { transform: translate(25px, -10px) rotate(15deg); opacity: 0.9; }
+  60% { transform: translate(50px, 5px) rotate(-15deg); opacity: 0.7; }
+  100% { transform: translate(80px, 0) rotate(0deg); opacity: 0; }
+}
+
+/* Login Button */
+.login .login-btn {
+  font-size: 1rem;
+  padding: 10px 20px;
+  color: #111;
+  background: #0ff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.login .login-btn:hover {
+  background: #3f3;
+  color: #000;
+  box-shadow: 0 0 12px #3f3, 0 0 25px #0f0;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  padding: 40px;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  min-height: 400px;
+  animation: fadeIn 2s ease-in;
+}
+
+/* Video background */
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110%;
+  height: 110%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  filter: brightness(0.55) saturate(1.2);
+}
+
+/* Content over video */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 720px;
+  font-family: "Fredoka One", cursive; /* Fun rounded font */
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.8);
+}
+
+.hero p {
+  font-size: 1.3rem;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  margin-bottom: 18px;
+}
+
+/* Mascot */
+.hero .mascot {
+  font-size: 6rem;
+  animation: bounce 1.5s infinite;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hero .mascot:hover {
+  transform: scale(1.2);
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+ 
+
+/* Games */
+.games {
+  padding: 20px;
+}
+.game-card {
+  display: inline-block;
+  background: #333;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 12px;
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.game-card:hover {
+  transform: scale(1.1);
+  background: #444;
+}
+
+/* Facts */
+.facts {
+  background: #181818;
+  padding: 30px;
+  margin-top: 20px;
+  border-top: 2px solid #0f0;
+}
+.facts button {
+  padding: 10px 20px;
+  background: #0af;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.facts button:hover {
+  background: #08f;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes zoomIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* MENU SCREEN */
+/* Make sure body and html fill full screen */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+   font-family: 'Press Start 2P', cursive;
+} 
+/* Video background */
+.menu-video {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  opacity: 88%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -2;
+}
+
+.chatbot-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: #111;
+  border: 3px solid #00ffe7;
+  color: #00ffe7;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  text-decoration: none;
+  box-shadow: 0 0 10px #00ffe7, 0 0 20px #00ffe7 inset;
+  border-radius: 8px;
+  z-index: 10;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatbot-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #fffa65, 0 0 25px #fffa65 inset;
+  color: #fffa65;
+}
+
+
+
+/* Overlay covers full window */
+.menu-overlay {
+  position: fixed;  /* cover entire viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dark transparent layer */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* center vertically */
+  align-items: center;     /* center horizontally */
+  text-align: center;
+  z-index: 1;
+}
+.menu-title {
+  font-size: 1.8rem;
+  color: #00ffe7;
+  margin-bottom: 2rem;
+    text-shadow: 3px 3px #000, 0 0 10px #00ffe7;
+}
+.subtitle {
+  font-size: 0.8rem;
+  color: #fffa65;
+  margin-bottom: 3rem;
+  text-shadow: 2px 2px #000;
+}
+/*
+
+
+
+
+/* Grid layout */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+/* Pixel-styled buttons */
+.pixel-btn {
+  display: inline-block;
+  padding: 2rem 2rem;
+  font-size: 0.8rem;
+  text-decoration: none;
+  color: #fff;
+  background: #111;
+  border: 4px solid #00ff99;
+  box-shadow: 4px 4px 0px #000, 0 0 15px rgba(0,255,150,0.6);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  position: relative;
+  text-align: center;
+  width: 160px;
+}
+
+/* Hover effect */
+.pixel-btn:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 6px 6px 0px #000, 0 0 25px rgba(0,255,200,0.9);
+  background: linear-gradient(135deg, #004d40, #00b894);
+}
+
+/* Active (pressed) effect */
+.pixel-btn:active {
+  transform: scale(0.95) translateY(2px);
+  box-shadow: 2px 2px 0px #000;
+}
+
+/* Wrapper handles movement + flipping */
+.turtle-wrapper {
+  position: absolute;
+  bottom: 50px;
+  left: -80px;
+  font-size: 3rem;
+  animation: turtleWalk 35s linear infinite;
+  z-index: 2;
+  display: inline-block;
+}
+
+/* The emoji inside floats up/down */
+.turtle {
+  animation: turtleFloat 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Walk across, pause, then flip and go back */
+@keyframes turtleWalk {
+  0%   { left: -80px; transform: scaleX(1); }       /* start, facing right */
+  40%  { left: 45%; transform: scaleX(1); }        /* reach middle */
+  50%  { left: 45%; transform: scaleX(-1); }       /* flip to face left */
+  60%  { left: 45%; transform: scaleX(-1); }       /* pause facing left */
+  100% { left: -80px; transform: scaleX(-1); }     /* walk back left */
+}
+
+
+
+/* Float up & down */
+@keyframes turtleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+
+/* ✨ Floating stars */
+.star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fffa65;
+  box-shadow: 0 0 10px #fffa65;
+  border-radius: 50%;
+  animation: float 6s infinite ease-in-out;
+}
+
+.star1 { top: 15%; left: 20%; animation-delay: 0s; }
+.star2 { top: 30%; left: 70%; animation-delay: 1s; }
+.star3 { top: 60%; left: 40%; animation-delay: 2s; }
+.star4 { top: 75%; left: 80%; animation-delay: 3s; }
+.star5 { top: 50%; left: 30%; animation-delay: 4s; }
+.star6 { top: 22%; left: 22%; animation-delay: 2s; }
+.star7 { top: 32%; left: 55%; animation-delay: 3s; }
+.star8 { top: 46%; left: 89%; animation-delay: 4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-20px) scale(1.3); opacity: 0.6; }
+}
+
+
+.fact-bubble {
+  position: absolute;
+ /* bottom: 150px;
+  left: 50%;
+  transform: translateX(-50%);*/
+  width: 350px;   /* match your image size */
+  height: 220px;  /* match your image size */
+  background: url("fact-bubble1.jpg") no-repeat center/contain; /* your image */
+  display: none;
+  z-index: 999;
+  animation: bubblePop 0.3s ease forwards;
+}
+
+/* Position text inside the log */
+.fact-bubble p {
+  position: absolute;
+  top: 79%;             /* 👈 adjust this value to move text up/down */
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: 0.6rem;
+  font-family: 'Press Start 2P', cursive;
+  color: #000;          /* or white if the log is dark */
+  text-align: center;
+  margin: 0;
+  padding: 0.5px;
+  width: 80%;           /* so long sentences wrap inside */
+  line-height: 1.4;
+  word-wrap: break-word; /* break long words */
+  overflow-wrap: break-word;
+  white-space: normal;   /* allow wrapping */
+  font-size: clamp(0.6rem, 2vw, 0.9rem);
+}
+
+
+@keyframes bubblePop {
+  from { transform: translateX(-50%) scale(0.5); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Fact Journal Container */
+#factJournal {
+  position: fixed;
+  bottom: 20px;           /* float from bottom */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 280px;
+  max-height: 300px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 4px solid #4caf50;
+  border-radius: 15px;
+  padding: 10px 15px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+  z-index: 1000;
+  overflow-y: auto;
+  animation: journalPop 0.4s ease forwards;
+}
+
+/* Fun heading */
+#factJournal h3 {
+  text-align: center;
+  font-size: 0.75rem;
+  margin: 0 0 8px 0;
+  color: #388e3c;
+  text-shadow: 1px 1px #a5d6a7;
+}
+
+/* Journal list items */
+#journalList {
+  list-style: none;
+  padding-left: 5px;
+  margin: 0;
+}
+
+#journalList li {
+  margin-bottom: 5px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #e8f5e9;         /* soft green bubble */
+  color: #2e7d32;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+   transform: translateX(-50px);
+  opacity: 0;
+  animation: slideIn 0.5s forwards;
+}
+
+/* Hover effect */
+#journalList li:hover {
+  transform: scale(1.05);
+  background: #c8e6c9;
+}
+
+/* Emoji icons in items */
+#journalList li::before {
+  content: "🌿";
+}
+
+/* Simple pop animation */
+@keyframes journalPop {
+  from { transform: translateX(-50%) scale(0.5); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+
+@keyframes slideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+/* Floating leaves / sparkles */
+.leaf {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  background: url('leaf.jpg') no-repeat center/contain;
+  animation: floatLeaf linear infinite;
+}
+
+@keyframes floatLeaf {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1;}
+  50% { transform: translateY(-20px) rotate(15deg); opacity: 0.8;}
+  100% { transform: translateY(0) rotate(0deg); opacity: 1;}
+}
+
+/* Screen-wide leaves (right-heavy) */
+.screen-leaf {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background: url('leaf1.png') no-repeat center/contain;
+  animation: floatLeafScreen linear infinite;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+@keyframes floatLeafScreen {
+  0% { transform: translate(0,0) rotate(0deg); }
+  50% { transform: translate(20px,-40px) rotate(25deg);}
+  100% { transform: translate(0,0) rotate(0deg);}
+}

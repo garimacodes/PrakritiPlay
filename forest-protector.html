@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forest Builder Adventure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="forest-protector.css">
+</head>
+<body>
+<div class="game-container">
+  <h1>Forest Builder Adventure</h1>
+
+  <!-- Forest Area -->
+  <div class="forest-area" id="forestArea">
+    <!-- Trees and hazards appear here dynamically -->
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="tree-actions">
+    <button class="tree-btn" data-tree="oak">🌳 Plant Oak</button>
+    <button class="tree-btn" data-tree="pine">🌲 Plant Pine</button>
+    <button class="tree-btn" data-tree="flower">🌸 Plant Flower</button>
+  </div>
+ <div class="floating-elements"></div>
+
+  <!-- XP & Energy Bars -->
+  <div class="bars-container">
+    <div class="bar-label">XP</div>
+    <div class="xp-container">
+      <div class="xp-bar" id="xpBar"></div>
+    </div>
+    <div class="bar-label">Energy</div>
+    <div class="energy-container">
+      <div class="energy-bar" id="energyBar"></div>
+    </div>
+  </div>
+  <button id="backBtn" class="pixel-btn">⬅ Back to Games</button>
+
+</div>
+
+<script src="forest-protector.js"></script>
+</body>
+</html>

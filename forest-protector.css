@@ -1,0 +1,136 @@
+body {
+  margin:0;
+  font-family: 'Press Start 2P', cursive;
+  background: radial-gradient(circle at 50% 20%, #0d0d26 40%, #1a0033 100%);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.game-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 25px;
+  background: rgba(10,10,20,0.3);
+  text-align: center;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 40px #00ffff55 inset, 0 0 50px #ffdd0077;
+}
+
+h1 {
+  color: #00ffff;
+  font-size: 2rem;
+  text-shadow: 0 0 10px #00ffff, 0 0 20px #ffdd00;
+  margin-bottom: 20px;
+  animation: glowFlicker 3s infinite;
+}
+@keyframes glowFlicker {
+  0%,19%,21%,23%,25%,54%,56%,100% { opacity:1; }
+  20%,22%,24%,55% { opacity:0.6; }
+}
+
+/* Forest area */
+.forest-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 300px;
+  gap: 15px;
+  background: rgba(0,0,40,0.3);
+  border: 3px solid #00ffff;
+  border-radius: 20px;
+  padding: 15px;
+  position: relative;
+  box-shadow: 0 0 20px #00ffff55 inset;
+}
+
+/* Trees and hazards */
+.tree, .hazard {
+  font-size: 2rem;
+  transition: transform 0.5s;
+  opacity: 0;
+}
+@keyframes grow { 0% {transform:scale(0);opacity:0;} 50% {transform:scale(1.2);opacity:1;} 100% {transform:scale(1);opacity:1;} }
+@keyframes sparkAnim { 0% {opacity:1; transform:translate(0,0) scale(1);} 100% {opacity:0; transform:translate(0,-30px) scale(0.5);} }
+
+/* Action buttons */
+.tree-actions { margin:20px 0; display:flex; justify-content:center; gap:20px; }
+.tree-btn {
+  font-family: 'Press Start 2P', cursive;
+  background: #001a26;
+  color: #00ffff;
+  border:3px solid #00ffff;
+  padding:12px 20px;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow:0 0 15px #00ffffaa, 0 0 10px #ffdd00 inset;
+  transition:0.2s;
+}
+.tree-btn:hover { transform:scale(1.1); background:#00ffff; color:#001a26; }
+
+/* XP & Energy Bars */
+.bars-container { width:80%; max-width:500px; margin:0 auto; }
+.bar-label { text-align:left; margin:5px 0; font-size:0.8rem; color:#00ffaa; }
+.xp-container, .energy-container {
+  width:100%; height:20px; background:#001a26; border:3px solid #00ffff; border-radius:12px; margin-bottom:10px; overflow:hidden;
+}
+.xp-bar, .energy-bar {
+  width:0%; height:100%; border-radius:12px 0 0 12px; transition:width 0.5s;
+  box-shadow:0 0 12px #00ffffaa,0 0 15px #ffdd00aa inset;
+}
+.xp-bar { background: linear-gradient(90deg,#00ffff,#ffdd00);}
+.energy-bar { background: linear-gradient(90deg,#00ffaa,#00ffff);}
+ .floating-elements {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events: none; /* so clicks pass through */
+  overflow: hidden;
+  z-index:0; /* behind the game container */
+}
+
+.floating {
+  position: absolute;
+  font-size: 0.8rem;
+  color: #00ffcc;
+  opacity: 0.7;
+  animation: floatAnim linear infinite;
+}
+
+@keyframes floatAnim {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity:0.7; }
+  50% { transform: translateY(50px) translateX(20px) rotate(180deg); opacity:1; }
+  100% { transform: translateY(100px) translateX(-20px) rotate(360deg); opacity:0.7; }
+}
+.energy-container {
+  width: 100%; height: 20px;
+  background: #001a26;
+  border: 3px solid #00ffcc;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.energy-bar {
+  height: 100%;
+  border-radius: 12px 0 0 12px;
+  transition: width 0.5s, background 0.5s;
+  background: linear-gradient(90deg,#00ffaa,#00ffcc); /* default green */
+}
+.pixel-btn {
+  font-family: 'Press Start 2P', cursive;
+  background: #001a26;
+  color: #00ffcc;
+  border: 3px solid #00ffcc;
+  padding: 12px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 0 12px #00ffccaa, 0 4px 12px #ffaa0055 inset;
+}
+
+.pixel-btn:hover {
+  transform: scale(1.05);
+  background: #00ffcc;
+  color: #001a26;
+}
